@@ -6,7 +6,7 @@ On this wiki page, you can find ACH's documentation in order to better use ACH a
 
 [Getting Started using ACH](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Getting-Started-Using-ACH)
 
-[Installing ACH Addons]
+[Installing ACH Addons](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Installing-ACH-Addons)
 
 ["Simple" vs "Advanced" Addons]
 
