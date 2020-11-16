@@ -1,6 +1,8 @@
+
 ACH has quite a few options and ways to personalize your settings, so it's easy to be overwhelmed at first, but don't worry- it's actually quite simple.
 
 ACH has three main features, and three corresponding submenus: **Crosshairs**, **Hitmarkers**, and **Hitsounds**.
+
 
 # Crosshairs
 
