@@ -51,24 +51,32 @@ The data table should be a table. The data contained inside varies slightly acco
 
 ## Crosshairs or Hitmarkers only:
 `parts`: Table. Contains various ordered subtables which contain data on positioning and creation of crosshair/hitmarker HUD elements.
-##### parts table can contain:
+#### parts table can contain:
 `texture`: String. Represents the path to the texture file, if it is known to the game. **Only use this if you are using an existing asset in the game or from another mod!**
 `texture_path`: String. Represents the path to the texture file in your addon. This should not include paths above or including the Addon Parent Folder- only paths below your Addon Parent Folder (ie. if you place your textures inside an additional folder inside your Addon Parent Folder). It is strongly recommended that you use this field instead of `texture`. This should not include the file extension.
 
-*All of the below fields are optional.*
+*All of the below fields of `parts` are optional.*
 
 `angle`: Number. Angle is used to position the crosshair/hitmarker bitmap, in conjunction with `distance`.
+
 `rotation`: Number. Rotation is used to rotate the crosshair/hitmarker bitmap without moving its position.
-`distance`: Number. Distance from the center of the screen, used in conjunction with `angle`. 
+
+`distance`: Number. Distance from the center of the screen, used in conjunction with `angle`.
+
 `w`: Number. Width of this part bitmap. If not specified, will use the original image width.
+
 `h`: Number. Height of this part bitmap. If not specified, will use the original image height.
+
 `alpha`: Number. Opacity of this bitmap. Higher numbers are more visible, and lower numbers are more transparent.
+
 `color`: Color object. The color of this part bitmap. If not specified will color with original image coloring.
+
 `render_template`: String. The render template of this part bitmap. If not specified, will render as normal.
+
 `blend_mode`: String. The blend mode of this part bitmap. If not specified, will render with normal blend_mode. 
 
-
 ## Crosshairs only:
+
 #### bloom_func(index,bitmap,data)
 *Optional. Bloom function. Called every frame that the crosshair is active/visible.*
 
@@ -77,6 +85,66 @@ The data table should be a table. The data contained inside varies slightly acco
 `bitmap`: Bitmap object. The addon part currently being updated.
 
 ##### `data`: Table. Various parameters. Contains number `panel_w` representing parent panel width, `panel_h` representing parent panel height, and `crosshair_data`, representing a reference to your addon data. Contains `bloom` (number) if crosshair.
+
+Example: (See Crosshair Pack example)
+```lua
+local addon_data = {
+	name = "CrossDot",
+	bloom_func = function(index,bitmap,data)
+		local bloom = data.bloom
+		local crosshair_data = data.crosshair_data and data.crosshair_data.parts[index] or {}
+		local distance = (crosshair_data.distance or 10) * (1 + bloom)
+		local angle = crosshair_data.angle or 60
+		local c_x = data.panel_w/2
+		local c_y = data.panel_h/2
+		if index == 1 then 
+		else
+			bitmap:set_center(c_x + (math.sin(angle) * distance),c_y - (math.cos(angle) * distance))
+		end
+	end,
+	parts = {
+		{
+			texture_path = "crosshairassets/crosshair_dot_1",
+			w = 2,
+			h = 2
+		},
+		{
+			texture_path = "crosshairassets/crosshair_dash_1",
+			angle = 0,
+			rotation = 0,
+			distance = 10,
+			w = 2,
+			h = 8
+		},
+		{
+			texture_path = "crosshairassets/crosshair_dash_1",
+			rotation = 90,
+			angle = 90,
+			distance = 10,
+			w = 2,
+			h = 8
+		},
+		{
+			texture_path = "crosshairassets/crosshair_dash_1",
+			rotation = 180,
+			angle = 180,
+			distance = 10,
+			w = 2,
+			h = 8
+		},
+		{
+			texture_path = "crosshairassets/crosshair_dash_1",
+			rotation = 270,
+			angle = 270,
+			distance = 10,
+			w = 2,
+			h = 8
+		}
+	}
+}
+
+return "crossdot",addon_data
+```
 
 ## Hitmarkers only:
 ### hit_func(index,bitmap,data,t,dt,start_t,duration)
