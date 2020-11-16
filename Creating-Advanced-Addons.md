@@ -50,7 +50,8 @@ The data table should be a table. The data contained inside varies slightly acco
 ##### `data`: Table. Various parameters. Contains number `panel_w` representing parent panel width, `panel_h` representing parent panel height, and `crosshair_data`, representing a reference to your addon data. Contains `bloom` (number) if crosshair.
 
 ## Crosshairs or Hitmarkers only:
-#####`parts`: Table. Contains various ordered subtables which contain data on positioning and creation of crosshair/hitmarker HUD elements.
+`parts`: Table. Contains various ordered subtables which contain data on positioning and creation of crosshair/hitmarker HUD elements.
+##### parts table can contain:
 `texture`: String. Represents the path to the texture file, if it is known to the game. **Only use this if you are using an existing asset in the game or from another mod!**
 `texture_path`: String. Represents the path to the texture file in your addon. This should not include paths above or including the Addon Parent Folder- only paths below your Addon Parent Folder (ie. if you place your textures inside an additional folder inside your Addon Parent Folder). It is strongly recommended that you use this field instead of `texture`. This should not include the file extension.
 
