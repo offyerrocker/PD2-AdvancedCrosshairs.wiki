@@ -12,6 +12,6 @@ On this wiki page, you can find ACH's documentation in order to better use ACH a
 
 [Creating Simple Addons](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Creating-Simple-Addons)
 
-[Creating Advanced Addons]
+[Creating Advanced Addons](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Creating-Advanced-Addons)
 
-[ACH Internal Documentation]
+[ACH Internal Documentation] (Coming soon)
