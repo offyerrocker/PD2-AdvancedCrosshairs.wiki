@@ -53,11 +53,18 @@ The data table should be a table. The data contained inside varies slightly acco
 #####`parts`: Table. Contains various ordered subtables which contain data on positioning and creation of crosshair/hitmarker HUD elements.
 `texture`: String. Represents the path to the texture file, if it is known to the game. **Only use this if you are using an existing asset in the game or from another mod!**
 `texture_path`: String. Represents the path to the texture file in your addon. This should not include paths above or including the Addon Parent Folder- only paths below your Addon Parent Folder (ie. if you place your textures inside an additional folder inside your Addon Parent Folder). It is strongly recommended that you use this field instead of `texture`. This should not include the file extension.
+
+*All of the below fields are optional.*
+
 `angle`: Number. Angle is used to position the crosshair/hitmarker bitmap, in conjunction with `distance`.
 `rotation`: Number. Rotation is used to rotate the crosshair/hitmarker bitmap without moving its position.
-`distance`: Number. Distance from the center of the screen, used in conjunction with `angle`.
-`w`: Number. Width of this part bitmap.
-`h`: Number. Height of this part bitmap.
+`distance`: Number. Distance from the center of the screen, used in conjunction with `angle`. 
+`w`: Number. Width of this part bitmap. If not specified, will use the original image width.
+`h`: Number. Height of this part bitmap. If not specified, will use the original image height.
+`alpha`: Number. Opacity of this bitmap. Higher numbers are more visible, and lower numbers are more transparent.
+`color`: Color object. The color of this part bitmap. If not specified will color with original image coloring.
+`render_template`: String. The render template of this part bitmap. If not specified, will render as normal.
+`blend_mode`: String. The blend mode of this part bitmap. If not specified, will render with normal blend_mode. 
 
 
 ## Crosshairs only:
