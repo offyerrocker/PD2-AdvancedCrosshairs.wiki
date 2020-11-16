@@ -10,10 +10,8 @@ On this wiki page, you can find ACH's documentation in order to better use ACH a
 
 ["Simple" vs "Advanced" Addons](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Simple-and-Advanced-Addons)
 
-[Creating Simple Crosshair or Hitmarker Addons]
+[Creating Simple Addons](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Creating-Simple-Addons)
 
-[Creating Advanced Crosshair or Hitmarker Addons]
-
-[Creating Hitsound Addons]
+[Creating Advanced Addons]
 
 [ACH Internal Documentation]
