@@ -1,0 +1,126 @@
+# Advanced Addons
+
+Because Advanced Addons are added through code, you are essentially writing a Lua mod.
+
+Luckily, the mod itself is fairly simple, and you can copypaste a lot of it from the template mods:
+
+[Crosshairs](https://modworkshop.net/mod/29819) (CrossDot)
+
+[Hitmarkers](https://modworkshop.net/mod/29821) (Generic)
+
+[Hitsounds](https://modworkshop.net/mod/29820) (Ducks)
+
+The only significant differences between Crosshairs and Hitmarkers in ACH is that they are installed in different folders, and that bloom is passed to the bloom_func function of crosshairs, and duration is passed to the hit_func function of hitmarkers. Theoretically, you could make an addon that functions both as a crosshair and as a hitmarker, if you so desired.
+
+### Anatomy
+
+Advanced Addons are comprised of two main components inside of the main folder:
+1. The `addon.lua` Lua file located directly inside your Addon Parent Folder. This contains information about how ACH should handle creating and animating (if applicable) your addon, as well as the path to the addon.
+2. The assets/content- .texture files or .ogg files. These can be placed inside additional folders inside your Addon Parent Folder, or simple placed directly inside of your Addon Parent Folder- as long as the paths indicate this information in your Lua data file.
+
+
+### The Addon Lua File
+
+The Addon file should return two values: the id, and the data table.
+
+The id should be a unique string, which should not be the same as any other addon of that type.
+
+The data table should be a table. The data contained inside varies slightly according to what type of addon you are creating:
+
+`name`: [string].  The display name of your addon, as it appears in the selection menu for ACH. This should be a human-readable name, like "Dot Crosshair". ACH will handle adding this localization for you.
+
+`name_id`: [string]. The id of your addon's localization string. This determines the "display name" of your addon, as it appears in the selection menu for ACH. The display string is equivalent to `managers.localization:text(name_id)`. You should only need to use this if you intend to localize your addon for multiple different languages (through BeardLib's LocalizationModule, for example). You should not use this if you are using the `name` field instead.
+
+
+
+# Crosshairs and Hitmarkers:
+
+
+#### `update_func(t,dt,index,bitmap,data)`:
+*Optional. (Not yet implemented) Update function. Called every frame that the crosshair/hitmarker is active/visible.*
+
+`t`: Number. Application time. [0,infinity)
+
+`dt`: Number. Delta time (time since last call). [0,infinity). Generally a very small decimal, sub-1.
+
+`index`: Number. Integer representing which of the addon parts is currently being updated. You can use this to get the the data for your specific part.
+
+`bitmap`: Bitmap object. The addon part currently being updated.
+
+##### `data`: Table. Various parameters. Contains number `panel_w` representing parent panel width, `panel_h` representing parent panel height, and `crosshair_data`, representing a reference to your addon data. Contains `bloom` (number) if crosshair.
+
+## Crosshairs or Hitmarkers only:
+#####`parts`: Table. Contains various ordered subtables which contain data on positioning and creation of crosshair/hitmarker HUD elements.
+`texture`: String. Represents the path to the texture file, if it is known to the game. **Only use this if you are using an existing asset in the game or from another mod!**
+`texture_path`: String. Represents the path to the texture file in your addon. This should not include paths above or including the Addon Parent Folder- only paths below your Addon Parent Folder (ie. if you place your textures inside an additional folder inside your Addon Parent Folder). It is strongly recommended that you use this field instead of `texture`. This should not include the file extension.
+`angle`: Number. Angle is used to position the crosshair/hitmarker bitmap, in conjunction with `distance`.
+`rotation`: Number. Rotation is used to rotate the crosshair/hitmarker bitmap without moving its position.
+`distance`: Number. Distance from the center of the screen, used in conjunction with `angle`.
+`w`: Number. Width of this part bitmap.
+`h`: Number. Height of this part bitmap.
+
+
+## Crosshairs only:
+#### bloom_func(index,bitmap,data)
+*Optional. Bloom function. Called every frame that the crosshair is active/visible.*
+
+`index`: Number. Integer representing which of the addon parts is currently being updated. You can use this to get the the data for your specific part.
+
+`bitmap`: Bitmap object. The addon part currently being updated.
+
+##### `data`: Table. Various parameters. Contains number `panel_w` representing parent panel width, `panel_h` representing parent panel height, and `crosshair_data`, representing a reference to your addon data. Contains `bloom` (number) if crosshair.
+
+## Hitmarkers only:
+### hit_func(index,bitmap,data,t,dt,start_t,duration)
+*Optional. Called every frame that the hitmarker is active/visible.*
+
+`index`: Number. Integer representing which of the addon parts is currently being updated. You can use this to get the the data for your specific part.
+
+`bitmap`: Bitmap object. The addon part currently being updated.
+
+##### `data`: Table. Various parameters. Contains number `panel_w` representing parent panel width, `panel_h` representing parent panel height, and `crosshair_data`, representing a reference to your addon data. Contains `bloom` (number) if crosshair.
+
+
+`t`: Number. Application time. [0,infinity)
+
+`dt`: Number. Delta time (time since last call). [0,infinity). Generally a very small decimal, sub-1.
+
+`start_t`: Number. Application time at the time this hitmarker was activated.
+
+`duration`: Number. The time in seconds that this hitmarker will last for.
+
+Example: (See Hitmarker Pack example)
+
+
+
+## Hitsounds only:
+Only one of the following fields needs to be used.
+
+For more information about variations, see ("Creating Simple Addons: Creating Simple Addons for Hitsounds.")[https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Creating-Simple-Addons]
+
+`path_local`: [string]. This is the path to your hitsound .ogg file. `path_local` uses your Addon Parent Folder as the root directory, so you do not need to include the Addon Parent Folder in this field- only anything after that (including the .ogg file and its file extension.)
+
+`path`: [string]. (Not recommended) This is the full path to a hitsound .ogg file- this must include the name and full directory path of your Addon Parent Folder! It is strongly recommended that you use `path_local` instead, which will allow ACH to generate this `path` for you.
+
+`variations_paths`: [table]. This contains path strings to your hitsound .ogg files. `variations_paths` uses your Addon Parent Folder as the root directory, so you do not need to include the Addon Parent Folder in these paths- only anything after that (including the .ogg file and its file extension.)
+
+`variations`: [table]. (Not recommended) This contains full path strings to a hitsound .ogg file- these must include the name and full directory path of your Addon Parent Folder! It is strongly recommended that you use `variations_paths` instead, which will allow ACH to generate these paths for you. In the event that you want to mix hitsounds from various folders outside of your Addon Parent Folder, you can write those full paths inside this table- `variations_paths` will be written after them instead of overwriting them, effectively mixing them together.
+
+Example: (See Hitsound Pack example)
+```local addon_id = "tf2_duck_quack"
+local data = {
+	name = "TF2 Ducks",
+	variations_paths = {
+		"hitsounds/Bumper_car_quack1.ogg",
+		"hitsounds/Bumper_car_quack2.ogg",
+		"hitsounds/Bumper_car_quack3.ogg",
+		"hitsounds/Bumper_car_quack4.ogg",
+		"hitsounds/Bumper_car_quack5.ogg",
+		"hitsounds/Bumper_car_quack9.ogg",
+		"hitsounds/Bumper_car_quack11.ogg",
+		"hitsounds/Bumper_car_quack3001.ogg"
+	}
+}
+return addon_id,data
+```
+
