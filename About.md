@@ -8,7 +8,7 @@ On this wiki page, you can find ACH's documentation in order to better use ACH a
 
 [Installing ACH Addons](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Installing-ACH-Addons)
 
-["Simple" vs "Advanced" Addons]
+["Simple" vs "Advanced" Addons](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Simple-and-Advanced-Addons)
 
 [Creating Simple Crosshair or Hitmarker Addons]
 
