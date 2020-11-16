@@ -1,1 +1,1 @@
-Welcome to the PD2-AdvancedCrosshairs wiki!
+[Continue](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/About)
