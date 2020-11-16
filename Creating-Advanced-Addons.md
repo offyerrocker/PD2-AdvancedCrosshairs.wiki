@@ -86,7 +86,7 @@ The data table should be a table. The data contained inside varies slightly acco
 
 ##### `data`: Table. Various parameters. Contains number `panel_w` representing parent panel width, `panel_h` representing parent panel height, and `crosshair_data`, representing a reference to your addon data. Contains `bloom` (number) if crosshair.
 
-Example: (See Crosshair Pack example)
+Example addon.lua for Crosshair addons: (See Crosshair Pack example)
 ```lua
 local addon_data = {
 	name = "CrossDot",
@@ -165,7 +165,7 @@ return "crossdot",addon_data
 
 `duration`: Number. The time in seconds that this hitmarker will last for.
 
-Example: (See Hitmarker Pack example)
+Example addon.lua for Hitmarker addons: (See Hitmarker Pack example)
 
 
 
@@ -182,7 +182,7 @@ For more information about variations, see ("Creating Simple Addons: Creating Si
 
 `variations`: [table]. (Not recommended) This contains full path strings to a hitsound .ogg file- these must include the name and full directory path of your Addon Parent Folder! It is strongly recommended that you use `variations_paths` instead, which will allow ACH to generate these paths for you. In the event that you want to mix hitsounds from various folders outside of your Addon Parent Folder, you can write those full paths inside this table- `variations_paths` will be written after them instead of overwriting them, effectively mixing them together.
 
-Example: (See Hitsound Pack example)
+Example addon.lua for Hitsound addons: (See Hitsound Pack example)
 ```local addon_id = "tf2_duck_quack"
 local data = {
 	name = "TF2 Ducks",
