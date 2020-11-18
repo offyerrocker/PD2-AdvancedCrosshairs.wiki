@@ -36,18 +36,16 @@ The data table should be a table. The data contained inside varies slightly acco
 # Crosshairs and Hitmarkers:
 
 
-#### `update_func(t,dt,index,bitmap,data)`:
-*Optional. (Not yet implemented) Update function. Called every frame that the crosshair/hitmarker is active/visible.*
+#### `update_func(t,dt,data)`: 
+*Optional. Update function. Called every frame that the crosshair/hitmarker is active/visible. This should mainly be used for crosshairs with extra features that aren't related to bloom, eg. checking/showing player health or weapon ammo.*
 
 `t`: Number. Application time. [0,infinity)
 
 `dt`: Number. Delta time (time since last call). [0,infinity). Generally a very small decimal, sub-1.
 
-`index`: Number. Integer representing which of the addon parts is currently being updated. You can use this to get the the data for your specific part.
-
-`bitmap`: Bitmap object. The addon part currently being updated.
-
 ##### `data`: Table. Various parameters. Contains number `panel_w` representing parent panel width, `panel_h` representing parent panel height, and `crosshair_data`, representing a reference to your addon data. Contains `bloom` (number) if crosshair.
+
+For an example, refer to the CrossHEV crosshair in Crosshair Pack 1.
 
 ## Crosshairs or Hitmarkers only:
 `parts`: Table. Contains various ordered subtables which contain data on positioning and creation of crosshair/hitmarker HUD elements.
