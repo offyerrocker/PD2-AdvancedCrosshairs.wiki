@@ -6,8 +6,8 @@ _For information on creating ACH Addons, please see [Creating ACH Addons] or its
 `mods/saves/ACH Addons/`.
 This ACH Addons folder is generated automatically whenever the game is launched when ACH is installed, if the ACH Addons folder does not exist.
 
-"Simple" ACH Addons require no code, and can be identified by a lack of a .lua or mod.txt file inside the folder. (The textures or other assets should also be inside the folder.) 
-"Advanced" ACH Addons require Lua code, can perform more sophisticated functions (such as hit animations, or greater control over creation parameters such as size), and can be identified by the presence of both a .lua file, and either a mod.txt or a main.xml file, as well as the textures or other addon assets.
+"Simple" ACH Addons require no code, and can be identified by a lack of a `addon.lua` inside the folder. (The textures or other assets should also be inside the folder.) 
+"Advanced" ACH Addons require Lua code, can perform more sophisticated functions (such as hit animations, or greater control over creation parameters such as size), and can be identified by the presence of both an `addon.lua` file, as well as the textures or other addon assets.
 
 **Addons must be unpacked and placed inside the appropriate folder inside ACH Addons.**
 
