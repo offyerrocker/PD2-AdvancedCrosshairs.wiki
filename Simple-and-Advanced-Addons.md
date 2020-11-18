@@ -2,7 +2,7 @@
 
 Simple Addons for Hitmarkers and Textures are essentially in the same format. They are individual or groups of textures that can be used as hitmarkers or crosshairs, but cannot contain custom animation functions, cannot be resized (except by editing the image file itself), and are otherwise very limited in their ability, but are very easy to create and install.
 
-**Advanced Addons** are added via code; some knowledge of code may be required, depending on the complexity of your intended addon. The code itself is contained within a single `addon.lua` file inside your Addon Parent Folder. This lua file does not need a mod.txt or a main.xml file to be read; instead, ACH will scan each addon folder for this lua file and execute it.
+**Advanced Addons** are added via code; some knowledge of code may be required, depending on the complexity of your intended addon. The code itself is contained within a single `addon.lua` file inside your Addon Parent Folder. This lua file does not need a mod.txt or a main.xml file to be read; instead, ACH will scan each addon folder for this lua file and execute it. Compilation/syntax errors will cause the addon to be skipped and not loaded, and the error message/reason will be printed to the BLT log. 
 
 If for some reason you wish to load your addons from outside of ACH's addon folder system, you can create your addon as a normal sBLT or BeardLib Lua mod, with the following structure: (recommended to hook to `lib/managers/menumanager`)
 
