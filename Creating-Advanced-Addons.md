@@ -12,14 +12,14 @@ Luckily, the mod itself is fairly simple, and you can copypaste a lot of it from
 
 The only significant differences between Crosshairs and Hitmarkers in ACH is that they are installed in different folders, and that bloom is passed to the bloom_func function of crosshairs, and duration is passed to the hit_func function of hitmarkers. Theoretically, you could make an addon that functions both as a crosshair and as a hitmarker, if you so desired.
 
-### Anatomy
+# Anatomy
 
 Advanced Addons are comprised of two main components inside of the main folder:
 1. The `addon.lua` Lua file located directly inside your Addon Parent Folder. This contains information about how ACH should handle creating and animating (if applicable) your addon, as well as the path to the addon.
 2. The assets/content- .texture files or .ogg files. These can be placed inside additional folders inside your Addon Parent Folder, or simple placed directly inside of your Addon Parent Folder- as long as the paths indicate this information in your Lua data file.
 
 
-### The Addon Lua File
+# The Addon Lua File
 
 The Addon file should return two values: the `id`, and the `data` table.
 
@@ -33,7 +33,7 @@ The `data` table should be a table. The data contained inside varies slightly ac
 
 
 
-# Crosshairs and Hitmarkers:
+## Crosshairs and Hitmarkers:
 
 
 #### `update_func(t,dt,data)`: 
