@@ -110,8 +110,8 @@ local addon_data = {
 		},
 		{
 			texture_path = "crosshairassets/crosshair_dash_1",
+			rotation = 90,
 			angle = 0,
-			rotation = 0,
 			distance = 10,
 			w = 2,
 			h = 8
