@@ -21,11 +21,11 @@ Advanced Addons are comprised of two main components inside of the main folder:
 
 ### The Addon Lua File
 
-The Addon file should return two values: the id, and the data table.
+The Addon file should return two values: the `id`, and the `data` table.
 
-The id should be a unique string, which should not be the same as any other addon of that type. This value does not need to be pretty or "human-readable", and in fact I suggest that you avoid spaces in this id value for reasons of clarity and internal consistency.
+The `id` should be a unique string, which should not be the same as any other addon of that type. This value does not need to be pretty or "human-readable", and in fact I suggest that you avoid spaces in this id value for reasons of clarity and internal consistency. This string is the internal identifier that ACH uses to "remember" which crosshair/hitmarker/hitsound your addon is.
 
-The data table should be a table. The data contained inside varies slightly according to what type of addon you are creating:
+The `data` table should be a table. The data contained inside varies slightly according to what type of addon you are creating:
 
 `name`: [string].  The display name of your addon, as it appears in the selection menu for ACH. This should be a human-readable name, like "Dot Crosshair". ACH will handle adding this localization for you.
 
