@@ -21,6 +21,8 @@ Advanced Addons are comprised of two main components inside of the main folder:
 
 # The Addon Lua File
 
+#### For single addons: 
+
 The Addon file should return two values: the `id`, and the `data` table.
 
 The `id` should be a unique string, which should not be the same as any other addon of that type. This value does not need to be pretty or "human-readable", and in fact I suggest that you avoid spaces in this id value for reasons of clarity and internal consistency. This string is the internal identifier that ACH uses to "remember" which crosshair/hitmarker/hitsound your addon is.
@@ -31,7 +33,86 @@ The `data` table should be a table. The data contained inside varies slightly ac
 
 `name_id`: [string]. The id of your addon's localization string. This determines the "display name" of your addon, as it appears in the selection menu for ACH. The display string is equivalent to `managers.localization:text(name_id)`. You should only need to use this if you intend to localize your addon for multiple different languages (through BeardLib's LocalizationModule, for example). You should not use this if you are using the `name` field instead.
 
+Example addon.lua:
+```lua
+local addon_id = "my_addon_12345"
+local addon_data = {
+	name = "Single Crosshair Tick",
+		parts = {
+			{
+				angle = 90,
+				rotation = 90,
+				texture = "guis/textures/hud_icons",
+				texture_rect = {
+					481,
+					33,
+					23,
+					4
+				}
+			}
+		}
+	}
+}
+return addon_id,addon_data
+```
 
+
+#### For megapacks:
+
+Follow the rules above, except return `true` as the first value, and a table containing each of your addons' data table in the second.
+Example:
+```lua
+local addon_megapack = {
+	my_addon_12345 = {
+		name = "Single Crosshair Tick",
+			parts = {
+				{
+					angle = 180,
+					rotation = 180,
+					texture = "guis/textures/hud_icons",
+					texture_rect = {
+						481,
+						33,
+						23,
+						4
+					}
+				}
+			}
+		}
+	},
+	my_addon_2_electric_boogaloo = {
+		name = "Two Crosshair Ticks",
+			parts = {
+				{
+					rotation = 0,
+					angle = 0,
+					texture = "guis/textures/hud_icons",
+					texture_rect = {
+						481,
+						33,
+						23,
+						4
+					}
+				},
+				{
+					rotation = 180,
+					angle = 180,
+					texture = "guis/textures/hud_icons",
+					texture_rect = {
+						481,
+						33,
+						23,
+						4
+					}
+				}
+			}
+		}
+	},
+}
+return true,addon_megapack
+```
+
+See https://modworkshop.net/mod/29903 for a complete example of a megapack.
 
 ## Crosshairs and Hitmarkers:
 
