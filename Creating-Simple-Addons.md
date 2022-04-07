@@ -4,9 +4,15 @@ All "Simple" Addons are installed inside of the `mods/saves/ACH Addons/` folder.
 
 Inside each of the addon type folders- the "Crosshairs", "Hitmarkers", and "Hitsounds" folders- is where any given Addon folder should be.
 
-Start by creating your folder. I will refer to this as your "Addon Parent Folder." Name it anything you like, but try to avoid special characters (such as punctuation), and try to make it unique. This will contain your addon's content. With a special exception in certain cases for Hitsounds, all content inside of your Addon Parent Folder will be considered part of the same addon; for example, even if you have multiple texture files in your crosshair or hitmarker, they will all be shown at once as a single unified crosshair/hitmarker when you select your addon.
+Here's an example of a Hitmarker addon folder correctly installed:
 
-To create separate addons for each individual texture, you should instead create a new Addon Parent Folder for each texture.
+![](https://i.imgur.com/XR2mFAg.png)
+
+And here's what the addon folder's contents look like: 
+
+![](https://i.imgur.com/vvOEhM0.png)
+
+Start by creating your own folder to house your addon, and try to give it a unique name so that it will not cause conflicts with other addons. I will refer to this as your "[b]Addon Parent Folder[/b]." With a special exception in certain cases for Hitsounds, all content inside of your Addon Parent Folder will be detected as part of the same addon; for example, even if you have multiple texture files in your crosshair or hitmarker, they will all be shown at once as a single unified crosshair/hitmarker when you select your addon. 
 
 In each of the examples at the bottom of this page are credits.txt files- these are by no means necessary for the functionality of addons. These are simply common courtesy (and in some cases, required by the license of your source content) if you are not the original creator of the source file- even if you worked very hard on converting them or making this addon, you should always try to credit the original author/creator/source!
 
