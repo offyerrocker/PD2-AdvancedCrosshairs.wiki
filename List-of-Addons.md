@@ -1,4 +1,4 @@
-This is a list of every addon for ACH that I'm aware of.
+Here is a list of every ACH addon of which I'm currently aware.
 This list is updated manually, so feel free to suggest changes on this page. 
 
 Note that Auto-Updates are a recent addition to ACH Addons, and most of these addons predate this feature.
