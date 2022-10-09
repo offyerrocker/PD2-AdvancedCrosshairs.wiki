@@ -3,7 +3,9 @@ This list is updated manually, so feel free to suggest changes on this page.
 
 Note that Auto-Updates are a recent addition to ACH Addons, and most of these addons predate this feature.
 
-## Official Addons - I wrote these, so you can at least be reasonably sure that I will keep these updated.
+## Official Addons
+
+I wrote these! They are functional examples of what you can do with addons.
 
 | Addon Name                       | Auto-Updates  | Addon Type | Link       
 | :------------------------------- | :-----------: | :--------- | :-----
@@ -16,6 +18,8 @@ Note that Auto-Updates are a recent addition to ACH Addons, and most of these ad
 
 
 ## Community Crosshairs
+
+And here are some great addons that other members of the community have created:
 
 | Addon Name                                         | Auto-Updates | Addon Type   | Link       
 | :------------------------------------------------- | :----------: | :----------: | :----
