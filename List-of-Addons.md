@@ -17,7 +17,7 @@ I wrote these! They are functional examples of what you can do with addons.
 | Hitmarkers Pack 2: Halo Infinite | N             | Hitmarker  | https://modworkshop.net/mod/35468  
 
 
-## Community Crosshairs
+## Community Addons
 
 And here are some great addons that other members of the community have created:
 
