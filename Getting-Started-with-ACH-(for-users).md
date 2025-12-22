@@ -6,7 +6,9 @@ ACH has three main features, and three corresponding submenus: **Crosshairs**, *
 
 # Crosshairs
 
-Crosshairs are customizable on a global level, or a category-level. The "Global Crosshair" setting can be seen as your "default" crosshair setting, and will apply to all weapons unless overridden by its category+firemode-specific setting.
+Crosshairs are customizable on a global level, or a category-level. 
+
+The "Global Crosshair" setting can be seen as your "default" crosshair setting, and will apply to all weapons unless overridden by its category+firemode-specific setting.
 
 Customization is also available for any given combination of weapon category (akimbo and revolvers are not considered separate categories) and firemode.
 So, you could have different crosshair settings for Singlefire Assault Rifles, Autofire Assault Rifles, Singlefire Submachineguns and Autofire Submachineguns, and have all other weapon types use your Global Crosshair setting. (Burstfire support is planned.)
