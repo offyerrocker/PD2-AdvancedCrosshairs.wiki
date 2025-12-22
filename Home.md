@@ -4,7 +4,7 @@ These three main features can be enabled, disabled, or tweaked separately within
 
 On this wiki page, you can find ACH's documentation in order to better use ACH and suit it to your preferences, or learn how to create, install, and use add-ons for this mod.
 
-[Getting Started using ACH](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Getting-Started-Using-ACH)
+[Getting Started Manual](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Getting-Started-Using-ACH)
 
 [Installing ACH Addons](https://github.com/offyerrocker/PD2-AdvancedCrosshairs/wiki/Installing-ACH-Addons)
 
